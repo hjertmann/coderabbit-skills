@@ -2,7 +2,6 @@
 id: title
 name: Pull request title
 mode: error
-report: platform
 ---
 
 Pass when the pull request title is a concise, specific summary of the change

@@ -2,7 +2,6 @@
 id: agent-guidance-structure
 name: Agent guidance structure
 mode: error
-report: platform
 ---
 
 Pass when the pull request does not change skills, agent guidance,

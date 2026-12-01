@@ -2,7 +2,6 @@
 id: description
 name: Pull request description
 mode: error
-report: platform
 ---
 
 Pass when the pull request description follows `.github/pull_request_template.md`

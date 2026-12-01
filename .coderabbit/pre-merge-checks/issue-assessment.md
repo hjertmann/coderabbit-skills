@@ -2,7 +2,6 @@
 id: issue-assessment
 name: Linked issue coverage
 mode: error
-report: platform
 ---
 
 Pass when the pull request links no issue. When it links an issue, pass only
