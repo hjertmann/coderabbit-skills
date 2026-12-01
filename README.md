@@ -119,6 +119,10 @@ claude.ai or the Claude desktop app, and it will sync to Claude Code sessions
 where you're signed in with the same claude.ai account. If you install from
 both places, Claude Code loads the marketplace copy.
 
+To install this source, including configuration V3 support, add it as a
+marketplace with `/plugin marketplace add hjertmann/skills`, then run
+`/plugin install coderabbit@coderabbit-v3`.
+
 For the MCP candidate from this source, use `/coderabbit:setup` and the
 [MCP setup guide](docs/mcp.md). Published marketplace copies may still use the
 [Claude Code integration guide](https://docs.coderabbit.ai/cli/claude-code-integration).

@@ -1,0 +1,12 @@
+{
+  "name": "coderabbit-v3",
+  "owner": { "name": "hjertmann" },
+  "description": "CodeRabbit plugin from this repository, including coderabbit-config 0.2.0 with configuration V3 support.",
+  "plugins": [
+    {
+      "name": "coderabbit",
+      "source": "./",
+      "description": "CodeRabbit reviews, autofix, setup and configuration V2/V3 skills."
+    }
+  ]
+}
