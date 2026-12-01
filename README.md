@@ -12,7 +12,7 @@ CodeRabbit detects bugs, security issues, and quality risks before you merge.
 
 ## Quickstart
 
-**Antigravity 1.3.6 candidate:** [install the local source candidate](#antigravity-cli-plugin),
+**Antigravity 1.3.7 candidate:** [install the local source candidate](#antigravity-cli-plugin),
 then ask **“Set up CodeRabbit”** to connect remote tools and
 check local review readiness with the native `coderabbit-setup` skill.
 Authenticate the hosted connection through Antigravity's CodeRabbit account
@@ -328,6 +328,12 @@ review-style changes and the CLI's guided path settings; unsupported settings
 remain a CLI capability gap. Missing commands require an upgrade, never an
 agent-side YAML editor. Validation alone does not change files; saves require
 approval of the preview. Configuration does not require login or run a review.
+
+The skill recognizes [configuration V3](https://docs.coderabbit.ai/reference/configuration-v3)
+files (`version: 3`, GitHub Cloud with CodeRabbit Cloud). Ask “Migrate my
+CodeRabbit configuration to V3” to map V2 keys, move path instructions and
+custom checks into `.coderabbit/` documents, and list the settings V3 drops or
+manages in the web app. This repository's own `.coderabbit.yaml` uses V3.
 
 This skill is included in the source package and the published
 [standalone `v1.2.2` archive](https://github.com/coderabbitai/skills/releases/tag/v1.2.2).

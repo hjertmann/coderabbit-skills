@@ -21,9 +21,10 @@
     },
     {
       "name": "coderabbit-config",
-      "version": "sha256-93966eb38d6438c3b1cd12b384b99999cc15bddc0e34557307cb403d9dded475",
+      "version": "sha256-fdf20b9d51ecf80c35d40f664205cbfbc173ef4285a8cef678e9c52f5e0ac25d",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/v3.md"
       ]
     },
     {

@@ -2,6 +2,16 @@
 
 All notable changes to this repository are documented in this file.
 
+## Configuration V3
+
+- Antigravity 1.3.7: `coderabbit-config` 0.2.0 recognizes schema V3 files, adds a V2-to-V3
+  migration workflow and `.coderabbit/` document rules.
+- Migrate this repository's `.coderabbit.yaml` to V3. Path instructions and the
+  custom check move to `.coderabbit/`; the built-in title, description and
+  issue-assessment checks become custom checks. Poem is fixed off in V3, and
+  finishing touches, knowledge base, chat integrations and issue enrichment are
+  managed in the web app.
+
 ## Local stdio review card setup
 
 - Antigravity 1.3.3 and Claude 1.3.5 can register the installed CodeRabbit CLI
