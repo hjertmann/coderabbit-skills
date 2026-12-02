@@ -2,6 +2,18 @@
 
 All notable changes to this repository are documented in this file.
 
+## Configuration V3
+
+- Antigravity 1.4.1: `coderabbit-config` 0.3.0 recognizes schema V3 files, adds a
+  V2-to-V3 migration workflow and `.coderabbit/` document rules in its
+  repository-configuration reference.
+- Migrate this repository's `.coderabbit.yaml` to V3. Path instructions and the
+  custom check move to `.coderabbit/`; the built-in title, description and
+  issue-assessment checks become custom checks. Poem is fixed off in V3, and
+  finishing touches, knowledge base, chat integrations and issue enrichment are
+  managed in the web app.
+- Add `.claude-plugin/marketplace.json` so Claude Code can install this source.
+
 ## Skill consolidation — source candidate
 
 - Standardize on `coderabbit-review`, `coderabbit-autofix`, `coderabbit-config`

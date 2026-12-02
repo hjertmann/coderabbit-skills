@@ -14,14 +14,15 @@
     },
     {
       "name": "coderabbit-config",
-      "version": "sha256-216858d767d39d71ac897017c9c45f867d03c692e3c2b250f06e8f855d32141f",
+      "version": "sha256-a4e127bc36f255f39045fdf7e66e07fdf45f7f0e341a5603d7261af15b15f98d",
       "files": [
         "SKILL.md",
         "references/antigravity-sandbox.md",
         "references/auth-recovery.md",
         "references/connection.md",
         "references/local-review-card.md",
-        "references/repository-config.md"
+        "references/repository-config.md",
+        "references/v3.md"
       ]
     },
     {

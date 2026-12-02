@@ -1,11 +1,24 @@
 # CodeRabbit Configuration
 
-Requires config protocol v2, a Git working tree, and network access to the
-current configuration schema.
+Requires CLI config protocol v2, a Git working tree, and network access to the
+current configuration schema. The CLI protocol is not the configuration schema
+version: a file is schema V3 only when its top-level `version` is the number
+`3`; a file without `version`, or with `version: 2`, is V2. A schema URL comment
+or a `.coderabbit/` directory does not change the version. V3 applies only to a
+root `.coderabbit.yaml`, `.coderabbit.yml` or `.coderabbit.config.ts` of a
+GitHub Cloud repository reviewed by CodeRabbit Cloud; keep V2 elsewhere.
+When the root configuration declares `version: 3`, create only V3 content:
+V3 keys in that file, and `.coderabbit/` documents (at the root or in a
+package directory) for instructions and checks. Never add V2 keys,
+`reviews.path_instructions`, `pre_merge_checks`, or another configuration file.
+For V3 keys, migration and `.coderabbit/` documents, read
+[the V3 reference](v3.md).
 
 Keep configuration generation, schema validation, previews, and repository writes
 in the CLI. Do not edit repository YAML yourself, copy a schema, or implement a
-fallback editor. Configuration is local; it does not need CodeRabbit login or
+fallback editor. The one exception is a V3 migration proposal, which you draft
+in a temporary file and the CLI still validates and writes. `.coderabbit/`
+documents are Markdown that you write only after approval. Configuration is local; it does not need CodeRabbit login or
 start a review.
 
 ## Find the CLI and requested repository
@@ -45,6 +58,9 @@ Run `<cli> config validate --agent` for the repository configuration, or
 `<cli> config validate <file> --agent` for the user's explicitly selected YAML
 file. Require exit zero and `ok: true`; report the CLI's validation diagnostics
 otherwise. Do not generate or apply changes for a validation-only request.
+For V3, CLI validation covers the YAML file. Check each `.coderabbit/`
+document against the front-matter rules in the V3 reference and report each
+violation; hosted reviews reject the whole document set when one is invalid.
 
 ## Create or change review style
 
@@ -62,6 +78,9 @@ otherwise. Do not generate or apply changes for a validation-only request.
 3. Require a successful protocol-v2 `operation: generate` response with the
    inspected target and base hash. Copy its exact `after` string into a temporary
    proposal file outside the repository; do not rewrite or extend that YAML.
+   For a V3 target, require the proposal to keep `version: 3` and to use V3
+   keys only, such as `reviews.behavior.profile`. A V2-shaped proposal for a
+   V3 file is a CLI capability gap: report it and stop.
 4. Preview with `<cli> config apply <proposal> --agent --dry-run --base <baseHash>`.
    Require exit zero and a successful protocol-v2 `operation: apply` result.
    If unchanged, re-inspect the same base hash and report that no save is needed.
@@ -78,9 +97,21 @@ On schema, validation, permission, or network errors, report the diagnostic and
 stop without an alternate writer. An interrupted save has an unknown outcome:
 inspect the file before retrying or reporting success.
 
+## Migrate to V3
+
+Only migrate when the user asks and the repository qualifies. Follow the
+migration steps in the V3 reference: record the V2 file, draft a sparse V3
+proposal with mapped keys, preview and save it through `config apply` exactly
+as in steps 4 and 5 above, and propose `.coderabbit/` documents for path
+instructions and custom checks. Show each document and obtain approval before
+writing it. List the V2 settings V3 drops or manages in the web app; never
+drop one silently.
+
 ## Guided path settings
 
-For path-guidance requests, run `<cli> config --detailed` in an interactive
+V3 has no `reviews.path_instructions`: write path guidance as
+`.coderabbit/instructions/` documents (see the V3 reference) and do not use the
+guided flow on a V3 file. For a V2 file and path-guidance requests, run `<cli> config --detailed` in an interactive
 terminal to enter the manual review-style and path-guidance flow directly.
 For general interactive setup, use `<cli> config` or `<cli> config --generate`.
 Relay the CLI's actual prompts and preview, using settled user preferences and

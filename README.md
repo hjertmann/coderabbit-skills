@@ -12,7 +12,7 @@ CodeRabbit detects bugs, security issues, and quality risks before you merge.
 
 ## Quickstart
 
-**Antigravity 1.4.0 candidate:** [install the local source candidate](#antigravity-cli-plugin),
+**Antigravity 1.4.1 candidate:** [install the local source candidate](#antigravity-cli-plugin),
 then ask **“Set up CodeRabbit”** to connect remote tools and
 check local review readiness with the native `coderabbit-config` skill.
 Authenticate the hosted connection through Antigravity's CodeRabbit account
@@ -118,6 +118,10 @@ CodeRabbit is also listed in the Claude directory. Add it from
 claude.ai or the Claude desktop app, and it will sync to Claude Code sessions
 where you're signed in with the same claude.ai account. If you install from
 both places, Claude Code loads the marketplace copy.
+
+To install this source, including configuration V3 support, add it as a
+marketplace with `/plugin marketplace add hjertmann/coderabbit-skills`, then run
+`/plugin install coderabbit@coderabbit-v3`.
 
 For the MCP candidate from this source, use `/coderabbit-config` and the
 [MCP setup guide](docs/mcp.md). Published marketplace copies may still use the
@@ -327,6 +331,12 @@ changes files; saves follow the approved preview. Setup alone starts no review.
 The source package now contains four skills. Published releases and cached
 marketplace copies keep their existing names until separately updated; see
 [distribution status](DISTRIBUTION_CHANNELS.md).
+
+The skill recognizes [configuration V3](https://docs.coderabbit.ai/reference/configuration-v3)
+files (`version: 3`, GitHub Cloud with CodeRabbit Cloud). Ask “Migrate my
+CodeRabbit configuration to V3” to map V2 keys, move path instructions and
+custom checks into `.coderabbit/` documents, and list the settings V3 drops or
+manages in the web app. This repository's own `.coderabbit.yaml` uses V3.
 
 ### [CodeRabbit Secure](skills/coderabbit-secure/SKILL.md)
 
