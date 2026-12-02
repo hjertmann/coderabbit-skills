@@ -120,7 +120,7 @@ where you're signed in with the same claude.ai account. If you install from
 both places, Claude Code loads the marketplace copy.
 
 To install this source, including configuration V3 support, add it as a
-marketplace with `/plugin marketplace add hjertmann/skills`, then run
+marketplace with `/plugin marketplace add hjertmann/coderabbit-skills`, then run
 `/plugin install coderabbit@coderabbit-v3`.
 
 For the MCP candidate from this source, use `/coderabbit:setup` and the
